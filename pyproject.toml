@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishdetector"
+version = "1.0.0"
+description = "Detector de phishing: analiza URLs y correos (.eml) y calcula un puntaje de riesgo explicado."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Camila" }]
+keywords = ["phishing", "cybersecurity", "email-security", "spf", "dkim", "dmarc"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+phishdetector = "phishdetector.cli:main"
+
+[tool.setuptools]
+packages = ["phishdetector"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
