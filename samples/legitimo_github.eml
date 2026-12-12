@@ -1,0 +1,25 @@
+Return-Path: <noreply@github.com>
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@github.com header.s=pf2023 header.b=abc123;
+       spf=pass (google.com: domain of noreply@github.com designates 192.30.252.201 as permitted sender) smtp.mailfrom=noreply@github.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=github.com
+Received: from out-18.smtp.github.com (out-18.smtp.github.com. [192.30.252.201])
+        by mx.google.com with ESMTPS id xyz789
+        for <camila@gmail.com>; Thu, 10 Dec 2026 08:01:12 -0800 (PST)
+From: GitHub <noreply@github.com>
+To: camila@gmail.com
+Subject: [GitHub] A new public key was added to your account
+Date: Thu, 10 Dec 2026 08:01:10 -0800
+Message-ID: <abc.def@github.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hey there!
+
+A new public key was added to your account.
+If you did not add this key, review your keys here:
+
+https://github.com/settings/keys
+
+Thanks,
+The GitHub Team
