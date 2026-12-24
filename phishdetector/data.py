@@ -10,16 +10,18 @@ SUSPICIOUS_TLDS = {
 # marca -> dominios oficiales
 KNOWN_BRANDS = {
     "paypal": ["paypal.com"],
-    "google": ["google.com", "gmail.com"],
-    "microsoft": ["microsoft.com", "live.com", "outlook.com", "office.com"],
+    "google": ["google.com", "gmail.com", "google.com.pe", "google.es", "google.com.mx",
+               "google.com.ar", "google.com.co", "google.cl"],
+    "microsoft": ["microsoft.com", "live.com", "outlook.com", "office.com",
+                  "microsoftonline.com"],
     "apple": ["apple.com", "icloud.com"],
-    "amazon": ["amazon.com"],
+    "amazon": ["amazon.com", "amazon.es", "amazon.com.mx", "amazon.com.br", "amazon.co.uk"],
     "netflix": ["netflix.com"],
     "facebook": ["facebook.com"],
     "instagram": ["instagram.com"],
     "whatsapp": ["whatsapp.com"],
     "linkedin": ["linkedin.com"],
-    "github": ["github.com"],
+    "github": ["github.com", "github.blog", "githubusercontent.com"],
     "viabcp": ["viabcp.com"],
     "interbank": ["interbank.pe"],
     "bbva": ["bbva.pe", "bbva.com"],
@@ -52,6 +54,16 @@ URGENCY_WORDS = {
 MULTI_LEVEL_SUFFIXES = {
     "com.pe", "gob.pe", "edu.pe", "org.pe", "net.pe",
     "co.uk", "org.uk", "com.ar", "com.mx", "com.br", "com.co", "com.au",
+}
+
+# para paises que no estan arriba: empresa.co.jp, algo.gob.cl...
+SECOND_LEVEL_LABELS = {"com", "co", "org", "net", "gob", "gov", "edu", "ac", "go"}
+
+# aca cada subdominio es de una persona distinta (usuario.github.io)
+HOSTING_SUFFIXES = {
+    "github.io", "gitlab.io", "web.app", "firebaseapp.com", "netlify.app",
+    "vercel.app", "pages.dev", "workers.dev", "blogspot.com", "weebly.com",
+    "wixsite.com", "herokuapp.com", "onrender.com",
 }
 
 # homoglifos: paypa1 -> paypal, g00gle -> google
