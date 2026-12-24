@@ -46,6 +46,20 @@ Indicadores encontrados:
          Ej: seguridad-cuenta-banco.com
 ```
 
+## Versión web
+
+![phishdetector en el navegador](docs/web.png)
+
+La carpeta `web/` tiene una versión visual para revisar links y correos .eml. Usa [Pyodide](https://pyodide.org) para correr este mismo código Python dentro del navegador, así que da el mismo puntaje que la consola. El link o correo no se envía a ningún lado.
+
+Para probarla en tu computadora, desde la carpeta del proyecto:
+
+```
+python -m http.server
+```
+
+y abrir http://localhost:8000/web/. Necesita internet para descargar Pyodide.
+
 ## Qué revisa
 
 **URLs:** IP en vez de dominio, el truco del `@` (`http://google.com@evil.tk`), punycode (`xn--...`), homoglifos (`paypa1.com`), dominios parecidos a marcas usando distancia de Levenshtein (`interbanc.pe`), marcas en subdominios (`paypal.com.algo.xyz`), TLDs sospechosos, acortadores, URLs muy largas, puertos raros, palabras como login/verify y redirecciones dentro de la URL.
