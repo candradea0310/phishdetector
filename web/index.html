@@ -21,13 +21,13 @@
       <label class="file"><input type="file" id="file" accept=".eml,message/rfc822" disabled>Abrir correo .eml</label>
       <button type="button" id="email-example" disabled>Correo de ejemplo</button>
     </div>
-    <p class="small" id="file-name" role="status"></p>
+    <p class="small" id="note" role="status"></p>
     <p class="small">Todo se analiza en tu navegador. No se envía a nadie y los enlaces nunca se abren.</p>
   </div>
   <div class="scene" id="scene">
     <svg viewBox="0 0 480 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <circle class="sun" cx="372" cy="92" r="46"/>
-      <path class="far" d="M-1020 236q60-16 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V900H-1020z"/>
+      <path class="far" d="M-2460 236 q60-16 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V900H-2460z"/>
       <g id="float">
         <path class="line" d="M240 128C250 40 330-20 420-60"/>
         <path class="line" d="M240 270V372"/>
@@ -39,7 +39,7 @@
         <path class="shade" d="M262 162.500a56 56 0 0 1-44 103A62 62 0 0 0 262 162.500z"/>
         <path class="shine" d="M204 196a40 40 0 0 1 20-20"/>
       </g>
-      <path class="near" d="M-1020 262q60 18 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V900H-1020z"/>
+      <path class="near" d="M-2460 262 q60 18 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V900H-2460z"/>
       <g class="fish"><path d="M66 452q44-40 92 0-48 40-92 0zM72 452l-30-22v44z"/><circle cx="134" cy="446" r="4"/></g>
       <g class="fish two"><path d="M408 500q-36-32-74 0 38 32 74 0zM403 500l25-18v36z"/><circle cx="352" cy="495" r="3.500"/></g>
     </svg>
@@ -59,6 +59,15 @@
   <section id="signals-section">
     <h2 id="signals-title"></h2>
     <ol id="signals"></ol>
+  </section>
+  <section id="passed-section">
+    <h2>Lo que revisamos y está bien</h2>
+    <ul id="passed"></ul>
+  </section>
+  <section id="lookup-section">
+    <h2>Busca más datos del dominio</h2>
+    <p>Este detector solo mira cómo está escrito el enlace. Estos servicios dicen si alguien ya lo denunció. Al abrirlos, reciben el nombre del dominio.</p>
+    <p class="row" id="lookup"></p>
   </section>
 </main>
 

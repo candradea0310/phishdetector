@@ -37,8 +37,8 @@ button:disabled, .file:has(:disabled) { opacity: .55; cursor: default; }
 .file:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
-.scene { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 560px; overflow: hidden; }
-.scene svg { width: 100%; height: 100%; min-height: 380px; overflow: visible; }
+.scene { display: grid; grid-template-rows: minmax(440px, 1fr) auto; overflow: hidden; }
+.scene svg { width: 100%; height: 0; min-height: 100%; overflow: visible; }
 .sun { fill: var(--sun); }
 .far { fill: var(--sea-far); }
 .near { fill: var(--sea); fill-opacity: .6; }
@@ -66,8 +66,12 @@ main section { display: grid; gap: 14px; align-content: start; }
 .url b.ok { background: var(--sea); }
 .official { display: block; color: var(--ink); font-size: 16px; line-height: 1.5; }
 
-ol, .advice ul { margin: 0; padding: 0; list-style: none; }
+ol, #passed, .advice ul { margin: 0; padding: 0; list-style: none; }
 #signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 48px; }
+#passed { display: grid; gap: 8px; }
+#passed li { padding-left: 26px; background: linear-gradient(var(--sea-far) 0 0) 0 .5em / 12px 12px no-repeat; }
+.button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 2px solid; border-radius: 10px; color: inherit; font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--ink); color: var(--bg); }
 #signals li { display: grid; gap: 5px; align-content: start; }
 #signals h3 { margin: 0; font-size: 19px; line-height: 1.25; }
 #signals h3 { display: flex; justify-content: space-between; gap: 12px; }
@@ -81,7 +85,6 @@ ol, .advice ul { margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 760px) {
   .hero, main { grid-template-columns: minmax(0, 1fr); }
-  .scene { min-height: 0; }
-  .scene svg { height: 380px; }
+  .scene { grid-template-rows: 340px auto; }
 }
 @media (prefers-reduced-motion: reduce) { #float { transition: none; } }

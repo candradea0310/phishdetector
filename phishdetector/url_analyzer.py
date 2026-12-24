@@ -5,9 +5,11 @@ import re
 from urllib.parse import urlsplit
 
 from .data import (
+    HOSTING_SUFFIXES,
     HOMOGLYPHS,
     KNOWN_BRANDS,
     MULTI_LEVEL_SUFFIXES,
+    SECOND_LEVEL_LABELS,
     SUSPICIOUS_TLDS,
     SUSPICIOUS_WORDS,
     URL_SHORTENERS,
@@ -29,8 +31,11 @@ def normalize_url(url):
 def get_registered_domain(host):
     # www.google.com -> google.com
     # paypal.com.seguro.xyz -> seguro.xyz (el dominio real)
-    parts = host.split(".")
-    if len(parts) >= 3 and ".".join(parts[-2:]) in MULTI_LEVEL_SUFFIXES:
+    # juan.github.io -> juan.github.io (github.io es de todos)
+    parts = host.rstrip(".").split(".")
+    last_two = ".".join(parts[-2:])
+    country_suffix = len(parts[-1]) == 2 and len(parts) >= 2 and parts[-2] in SECOND_LEVEL_LABELS
+    if len(parts) >= 3 and (last_two in MULTI_LEVEL_SUFFIXES or last_two in HOSTING_SUFFIXES or country_suffix):
         return ".".join(parts[-3:])
     return ".".join(parts[-2:])
 
@@ -84,7 +89,7 @@ def analyze_url(url):
 
     try:
         parts = urlsplit(full_url)
-        host = parts.hostname or ""
+        host = (parts.hostname or "").rstrip(".")
         port = parts.port
     except ValueError:
         report.add(40, "URL malformada", "La URL no se puede interpretar; puede estar ofuscada a propósito.")
@@ -97,7 +102,9 @@ def analyze_url(url):
     _check_host_type(report, host)
     _check_at_symbol(report, parts)
     _check_punycode(report, host)
-    _check_scheme_and_port(report, parts.scheme, port)
+    # si pegaron "ejemplo.com" sin http no se sabe si usa HTTPS
+    scheme = parts.scheme if "://" in url.split("?")[0] else ""
+    _check_scheme_and_port(report, scheme, port)
     _check_length(report, full_url)
 
     if not is_ip_address(host):
@@ -109,7 +116,9 @@ def analyze_url(url):
         check_lookalike(report, registered)
         _check_brand_misuse(report, host, registered, parts.path)
 
-    _check_suspicious_words(report, host, parts.path, parts.query)
+    # el login de un dominio oficial es normal
+    if is_ip_address(host) or not is_official_domain(get_registered_domain(host)):
+        _check_suspicious_words(report, host, parts.path, parts.query)
     _check_embedded_url(report, parts.path, parts.query)
 
     return report

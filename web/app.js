@@ -17,13 +17,19 @@
   ];
   const SAMPLE_EMAIL = '../samples/phishing_paypal.eml';
 
+  const LOOKUPS = [
+    ['Ver en VirusTotal', 'https://www.virustotal.com/gui/domain/'],
+    ['Ver en urlscan.io', 'https://urlscan.io/domain/'],
+  ];
+
   const LEVELS = {
-    BAJO: { label: 'No vemos anzuelo', title: 'Aun así, compruébalo', tips: ['Un puntaje bajo no prueba que sea seguro.', 'Para entrar en tu cuenta, escribe tú la dirección o usa la app.', 'Nunca compartas códigos que te lleguen por SMS.'] },
+    BAJO: { label: 'Sin señales conocidas', title: 'Aun así, compruébalo', tips: ['Un puntaje bajo no prueba que sea seguro.', 'Para entrar en tu cuenta, escribe tú la dirección o usa la app.', 'Nunca compartas códigos que te lleguen por SMS.'] },
     MEDIO: { label: 'Huele raro', title: 'Comprueba antes de tocar nada', tips: ['No abras el enlace. Entra por la app oficial.', 'Si dice ser alguien que conoces, llámale al número de siempre.', 'Pregunta a otra persona: contarlo ayuda a ver la trampa.'] },
     ALTO: { label: 'Tiene pinta de anzuelo', title: 'No piques: haz esto', tips: ['No abras el enlace, no respondas y no pagues.', 'Bloquea y denuncia el contacto desde la propia app.', 'Si ya diste datos, cambia tu contraseña y llama a tu banco al número de tu tarjeta.'] },
   };
 
   let bridge = null;
+  let failed = false;
 
   function showStatus(label, detail = '') {
     $('level').textContent = label;
@@ -32,16 +38,24 @@
     $('results').hidden = $('advice-box').hidden = true;
   }
 
+  function showLoading() {
+    if (failed) showStatus('No se pudo cargar', 'Revisa tu conexión y recarga la página');
+    else showStatus('Preparando el detector', 'La primera vez puede tardar unos segundos');
+    $('note').textContent = failed
+      ? 'El detector no se pudo descargar. Revisa tu conexión o el bloqueador de anuncios y recarga la página.'
+      : 'Preparando el detector. Tu enlace se analizará en cuanto termine.';
+  }
+
   function showReport(report) {
     const level = LEVELS[report.level];
     $('scene').style.setProperty('--sink', report.score);
-    $('level').textContent = level.label;
+    $('level').textContent = report.level === 'BAJO' && report.findings.some((f) => f.points > 0) ? 'Pocas señales' : level.label;
     $('score').textContent = `Riesgo ${report.level}: ${report.score} de 100`;
     $('results').hidden = $('advice-box').hidden = false;
 
     $('links-section').hidden = !report.links.length;
     $('links').replaceChildren(...report.links.map((l) => el('div', { className: 'url' },
-      l.before, l.domain ? el('b', { className: l.official ? 'ok' : '', textContent: l.domain }) : '', l.after,
+      l.before, l.domain ? el('b', { className: l.score < 25 ? 'ok' : '', textContent: l.domain }) : '', l.after,
       report.links.length > 1 || l.official
         ? el('span', { className: 'official', textContent: [report.links.length > 1 && `Puntaje ${l.score} de 100.`, l.official && 'Es un dominio oficial de la lista.'].filter(Boolean).join(' ') })
         : '')));
@@ -58,6 +72,12 @@
         el('p', { textContent: f.explanation }));
     }));
 
+    $('passed-section').hidden = !report.passed.length;
+    $('passed').replaceChildren(...report.passed.map((t) => el('li', { textContent: t })));
+    $('lookup-section').hidden = !report.host;
+    $('lookup').replaceChildren(...LOOKUPS.map(([name, url]) =>
+      el('a', { className: 'button', href: url + encodeURIComponent(report.host), target: '_blank', rel: 'noopener noreferrer', textContent: name })));
+
     $('advice-title').textContent = level.title;
     $('advice').replaceChildren(...level.tips.map((t) => el('li', { textContent: t })));
   }
@@ -65,12 +85,12 @@
   function analyzeMessage() {
     const text = $('message').value;
     for (const b of $('examples').children) b.ariaPressed = String(b.dataset.text === text);
-    $('file-name').textContent = '';
-    if (!bridge) return;
+    $('note').textContent = '';
+    if (!bridge) return showLoading();
     if (!text.trim()) return showStatus('Esperando que pique', 'Pega un enlace o abre un correo');
     const report = JSON.parse(bridge.analyze_text(text));
     if (report) showReport(report);
-    else showStatus('No hay enlaces', 'El detector revisa enlaces y correos .eml');
+    else showStatus('No hay enlaces', 'Pega algo como ejemplo.com o https://ejemplo.com');
   }
 
   function analyzeEmail(bytes, name) {
@@ -80,7 +100,7 @@
     try {
       pyodide.FS.writeFile('/tmp/correo.eml', bytes);
       showReport(JSON.parse(bridge.analyze_eml('/tmp/correo.eml')));
-      $('file-name').textContent = `Correo analizado: ${name}`;
+      $('note').textContent = `Correo analizado: ${name}`;
     } catch (error) {
       console.error(error);
       showStatus('No pudimos leer el correo', 'Comprueba que sea un archivo .eml');
@@ -130,9 +150,10 @@
   });
 
   if (!$('message').value) $('message').value = EXAMPLES[0][1];
-  showStatus('Preparando el detector', 'La primera vez descarga Python y puede tardar unos segundos');
+  showLoading();
   start().catch((error) => {
     console.error(error);
-    showStatus('No se pudo cargar', 'Revisa tu conexión y abre la página desde un servidor web');
+    failed = true;
+    showLoading();
   });
 }
