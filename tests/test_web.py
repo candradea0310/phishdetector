@@ -48,3 +48,47 @@ def test_text_without_links(text):
 def test_split_url(url, before, domain, after):
     parts = puente.split_url(url)
     assert (parts["before"], parts["domain"], parts["after"]) == (before, domain, after)
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("ejemplo.com", ["ejemplo.com"]),
+    ("//ejemplo.com/a", ["ejemplo.com/a"]),
+    ("<https://interbanc.pe>", ["https://interbanc.pe"]),
+    ("hxxps://paypa1[.]com/login", ["https://paypa1.com/login"]),
+    ("entra a viabcp-seguro.com/verificar ya", ["viabcp-seguro.com/verificar"]),
+    ("mira bit.ly/abc. gracias", ["bit.ly/abc"]),
+    ("https://a.com https://b.com", ["https://a.com", "https://b.com"]),
+    ("hola", []),
+    ("usuario@gmail.com", []),
+    ("escribe a usuario@gmail.com por favor", []),
+    ("ya llegue.Como estas", []),
+])
+def test_finds_any_kind_of_link(text, expected):
+    assert puente.find_links(text) == expected
+
+
+def test_clean_link_says_what_was_checked():
+    data = json.loads(puente.analyze_text("https://ejemplo.com"))
+    assert data["findings"] == []
+    assert len(data["passed"]) == len(puente.CHECKS)
+    assert data["host"] == "ejemplo.com"
+
+
+@pytest.mark.parametrize("url, missing", [
+    ("http://ejemplo.com", "Usa HTTPS"),
+    ("https://1.2.3.4", "Usa un nombre de dominio y no una IP"),
+    ("https://a.com@b.com", "No esconde el destino con una @"),
+    ("https://xn--pple-43d.com", "No usa letras de otro alfabeto"),
+    ("https://paypa1.com", "No imita a ninguna marca de la lista"),
+    ("https://viabcp-x.com", "No imita a ninguna marca de la lista"),
+    ("https://a.xyz", "Su terminación no es de las más usadas en phishing"),
+    ("https://bit.ly/a", "No es un enlace acortado"),
+    ("https://a.com/?u=https://b.com", "No lleva otro enlace escondido dentro"),
+])
+def test_failed_check_is_not_listed_as_ok(url, missing):
+    assert missing not in json.loads(puente.analyze_text(url))["passed"]
+
+
+def test_no_lookup_for_private_hosts():
+    assert puente.host_for_lookup("http://localhost:3000") == ""
+    assert puente.host_for_lookup("http://192.168.1.1") == ""

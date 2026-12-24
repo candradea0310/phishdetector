@@ -50,7 +50,7 @@ Indicadores encontrados:
 
 ![phishdetector en el navegador](docs/web.png)
 
-La carpeta `web/` tiene una versión visual para revisar links y correos .eml. Usa [Pyodide](https://pyodide.org) para correr este mismo código Python dentro del navegador, así que da el mismo puntaje que la consola. El link o correo no se envía a ningún lado.
+La carpeta `web/` tiene una versión visual para revisar links y correos .eml. Se puede pegar cualquier link (también sin `https://` o escrito como `hxxps://malo[.]com`) o un mensaje con varios. Usa [Pyodide](https://pyodide.org) para correr este mismo código Python dentro del navegador, así que da el mismo puntaje que la consola. El link o correo no se envía a ningún lado.
 
 Para probarla en tu computadora, desde la carpeta del proyecto:
 
@@ -91,7 +91,7 @@ Corren también con GitHub Actions en cada push.
 - Es por reglas, así que tiene falsos positivos (`apply.com` sale parecido a `apple`) y se le pueden escapar dominios nuevos sin nada raro.
 - No consulta VirusTotal, PhishTank ni WHOIS.
 - La lista de marcas es corta (puse algunas peruanas como BCP, Interbank, Yape y SUNAT).
-- Para sacar el dominio registrado uso una lista pequeña de sufijos (com.pe, gob.pe, co.uk...) en vez de la Public Suffix List.
+- Para sacar el dominio registrado uso una lista pequeña de sufijos (com.pe, gob.pe, co.uk...) y una regla general para otros países, en vez de la Public Suffix List.
 
 ## Pendiente
 

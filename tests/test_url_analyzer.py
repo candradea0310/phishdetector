@@ -123,3 +123,40 @@ def test_url_without_scheme_is_accepted():
     report = analyze_url("paypa1.com")
     assert report.target == "paypa1.com"
     assert "Imita a 'paypal'" in titles(report)
+
+
+# cualquier dominio, no solo los de marcas
+
+@pytest.mark.parametrize("host, expected", [
+    ("www.yahoo.co.jp", "yahoo.co.jp"),
+    ("google.com.", "google.com"),
+    ("juan.github.io", "juan.github.io"),
+    ("a.b.vercel.app", "b.vercel.app"),
+    ("t.co", "t.co"),
+])
+def test_registered_domain_of_other_countries_and_hosting(host, expected):
+    assert get_registered_domain(host) == expected
+
+
+@pytest.mark.parametrize("url", [
+    "https://juan.github.io/proyecto/",
+    "https://www.google.com.pe/search?q=hola",
+    "https://www.amazon.es/dp/B0",
+    "https://login.microsoftonline.com/common/oauth2/authorize",
+    "https://es.wikipedia.org/wiki/Phishing",
+    "https://www.yahoo.co.jp",
+])
+def test_common_sites_are_not_flagged(url):
+    report = analyze_url(url)
+    assert report.score == 0, titles(report)
+
+
+def test_brand_on_shared_hosting():
+    report = analyze_url("https://paypal-login.github.io")
+    assert "'paypal' dentro de un dominio ajeno" in titles(report)
+    assert "github" not in titles(report)
+
+
+def test_missing_scheme_is_not_reported_as_http():
+    assert analyze_url("ejemplo.com").score == 0
+    assert "Sin HTTPS" in titles(analyze_url("http://ejemplo.com"))
