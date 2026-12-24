@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>phishdetector</title>
+<meta name="description" content="Revisa si un enlace o un correo tiene señales de phishing, sin que salga de tu navegador.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; form-action 'none'; base-uri 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Passion+One:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="ask">
+    <h1>¿Mensaje o anzuelo?</h1>
+    <p>Pega un enlace raro o abre un correo .eml. La boya se hunde cuanto más huele a estafa.</p>
+    <label for="message">Enlace, o mensaje con enlaces</label>
+    <textarea id="message" rows="4" maxlength="5000" spellcheck="false" autocomplete="off"></textarea>
+    <div class="row" id="examples" role="group" aria-label="Ejemplos para probar"></div>
+    <div class="row">
+      <label class="file"><input type="file" id="file" accept=".eml,message/rfc822" disabled>Abrir correo .eml</label>
+      <button type="button" id="email-example" disabled>Correo de ejemplo</button>
+    </div>
+    <p class="small" id="file-name" role="status"></p>
+    <p class="small">Todo se analiza en tu navegador. No se envía a nadie y los enlaces nunca se abren.</p>
+  </div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 480 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <circle class="sun" cx="372" cy="92" r="46"/>
+      <path class="far" d="M-1020 236q60-16 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V900H-1020z"/>
+      <g id="float">
+        <path class="line" d="M240 128C250 40 330-20 420-60"/>
+        <path class="line" d="M240 270V372"/>
+        <path class="hook" d="M240 372v50a24 24 0 0 1-48 0v-12l-9 15"/>
+        <circle class="hook" cx="240" cy="367" r="6"/>
+        <rect class="stem" x="235" y="124" width="10" height="40" rx="5"/>
+        <circle class="white" cx="240" cy="214" r="56"/>
+        <path class="red" d="M184 214a56 56 0 0 1 112 0q-56 18-112 0z"/>
+        <path class="shade" d="M262 162.500a56 56 0 0 1-44 103A62 62 0 0 0 262 162.500z"/>
+        <path class="shine" d="M204 196a40 40 0 0 1 20-20"/>
+      </g>
+      <path class="near" d="M-1020 262q60 18 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V900H-1020z"/>
+      <g class="fish"><path d="M66 452q44-40 92 0-48 40-92 0zM72 452l-30-22v44z"/><circle cx="134" cy="446" r="4"/></g>
+      <g class="fish two"><path d="M408 500q-36-32-74 0 38 32 74 0zM403 500l25-18v36z"/><circle cx="352" cy="495" r="3.500"/></g>
+    </svg>
+    <div class="verdict" role="status" aria-live="polite">
+      <strong id="level"></strong>
+      <span id="score"></span>
+    </div>
+  </div>
+</header>
+
+<main id="results">
+  <section id="links-section">
+    <h2>Adónde lleva de verdad</h2>
+    <p>Solo importa el bloque de color: ese es el dueño de la web. Lo demás lo puede escribir cualquiera.</p>
+    <div id="links"></div>
+  </section>
+  <section id="signals-section">
+    <h2 id="signals-title"></h2>
+    <ol id="signals"></ol>
+  </section>
+</main>
+
+<section class="advice" id="advice-box">
+  <div>
+    <h2 id="advice-title"></h2>
+    <ul id="advice"></ul>
+  </div>
+  <p class="small">El detector usa reglas, así que puede equivocarse en ambos sentidos. Los mensajes de ejemplo son inventados. <a href="https://github.com/candradea0310/phishdetector">Código en GitHub</a></p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/pyodide@314.0.8/pyodide.js" integrity="sha384-0Tw0jFeRF+UzB1HbzjzDi5ZNMyMclQPHmYkEquv9V+lAj/rZBHxu1c35Uq28kDPo" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
